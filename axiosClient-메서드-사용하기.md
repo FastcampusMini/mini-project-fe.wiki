@@ -383,6 +383,7 @@ type IGetOrders = {
 ```tsx
 ax.deleteOrders : (accessToken: string, orderId: number | string ) => Promise<void>
 ```
+## 검색 
 
 ### 상품 검색하기 getSearch
 ```tsx
