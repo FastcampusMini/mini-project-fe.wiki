@@ -2,7 +2,7 @@
 > 코드는`src/libs/axiosClient.tsx` 에 있습니다.
 
 - 해당 파일에서 `ax` 라는 axios 인스턴스를 생성하고 `export` 하고 있습니다.
-- 이 ax 인스턴스를 import 하면, 안에 정의된 메서드들을 사용할 수 있습니다.
+- 이 `ax` 인스턴스를 `import` 하면, 안에 정의된 메서드들을 사용할 수 있습니다.
 
 예시:
 ```tsx
@@ -20,8 +20,9 @@ const handleTest = async () => {
 
 ### 로그인 요청
 ```tsx
-ax.postLogin({ email, password }: ILoginInput): Promise<IToken>
-
+ax.postLogin : ({ email, password }: ILoginInput) => Promise<IToken>
+```
+```tsx
 interface ILoginInput {
   email: string;
   password: string;
@@ -35,11 +36,12 @@ interface IToken {
 
 ### 유저 정보수정
 ```tsx
-ax.patchUserEdit(
+ax.patchUserEdit : (
     accessToken: string,
     payload: IUserEditPayload
-  ): Promise<IPatchUserEditReturn>
-
+  ) => Promise<IPatchUserEditReturn>
+```
+```tsx
 interface IUserEditPayload {
   oldPassword: string;
   newPassword?: string;
@@ -58,8 +60,9 @@ interface IPatchUserEditReturn {
 
 ### 유저 정보 가져오기
 ```tsx
-ax.getUser(accessToken: string) : Promise<IGetUserReturn>
-
+ax.getUser : (accessToken: string) => Promise<IGetUserReturn>
+```
+```tsx
 interface IGetUserReturn {
   email: string;
   password: string;
@@ -74,8 +77,9 @@ interface IGetUserReturn {
 
 ### 리프레시토큰 사용
 ```tsx
-ax.postRefresh(refreshToken: string):Promise<IPostRefreshReturn>
-
+ax.postRefresh : (refreshToken: string) => Promise<IPostRefreshReturn>
+```
+```tsx
 interface IPostRefreshReturn {
   accessToken: string,
   refreshToken: string
@@ -86,7 +90,7 @@ interface IPostRefreshReturn {
 
 ```tsx
 
-ax.postLogout(accessToken: string):Promise<void>
+ax.postLogout : (accessToken) => Promise<void>
 
 ```
 ```json
@@ -100,8 +104,9 @@ ax.postLogout(accessToken: string):Promise<void>
 ### 회원가입하기
 
 ```tsx
-ax.postRegister(payload: IRegisterInput): Promise<IPostRegisterReturn>
-
+ax.postRegister : (payload: IRegisterInput) => Promise<IPostRegisterReturn>
+```
+```tsx
 interface IRegisterInput {
   birth?: string;
   email: string;
@@ -131,8 +136,9 @@ interface IPostRegisterReturn {
 ### 회원탈퇴하기
 
 ```tsx
-ax.deleteUser(accessToken, { email, password }):Promise<IDeleteUserReturn>
-
+ax.deleteUser : (accessToken, { email, password }) => Promise<IDeleteUserReturn>
+```
+```tsx
 interface IDeleteUserReturn {
   memberId: number;
   email: string;
@@ -184,8 +190,9 @@ interface IDeleteUserReturn {
 
 ### 전체상품 가져오기
 ```tsx
-ax.getProducts(accessToken, page): Promise<IGetProductsReturn>
-
+ax.getProducts : (accessToken, page) => Promise<IGetProductsReturn>
+```
+```tsx
 interface IGetProductsReturn {
   content : {
     price: number,
@@ -234,8 +241,9 @@ interface IGetProductsReturn {
 
 ### 추천상품 전체 가져오기
 ```tsx
-ax.getRecommendsProducts(accessToken, page): Promise<IGetProductsReturn>
-
+ax.getRecommendsProducts : (accessToken, page) => Promise<IGetProductsReturn>
+```
+```tsx
 interface IGetProductsReturn {
   content: {
     price: number;
@@ -256,8 +264,9 @@ interface IGetProductsReturn {
 
 ### 상품 상세정보 가져오기
 ```tsx
-ax.getProductsDetails(products_id): Promise<IProduct>
-
+ax.getProductsDetails : (products_id) => Promise<IProduct>
+```
+```tsx
 interface IProduct {
   brand: string;
   detail: string;
@@ -281,9 +290,10 @@ ax.postOrders(
 
 ### 구매목록 조회
 ```tsx
-ax.getOrders(accessToken): Promise<IGetOrders>
+ax.getOrders : (accessToken) => Promise<IGetOrders>
 
-
+```
+```tsx
 type IGetOrders = {
   orderId: number;
   purchaseDate: number[];
@@ -370,10 +380,7 @@ type IGetOrders = {
 
 ### 구매 취소
 ```tsx
-ax.deleteOrders(
-    accessToken: string,
-    orderId: number | string
-  ): Promise<void>
+ax.deleteOrders : (accessToken: string, orderId: number | string ) => Promise<void>
 ```
 
 ### 상품 검색하기
@@ -382,7 +389,8 @@ getSearch(
     accessToken,
     { name, page }
   ): Promise<ISearchedData>
-
+```
+```tsx
 interface ISearchedData {
   content: {
     price: number;
@@ -403,9 +411,10 @@ interface ISearchedData {
 ## 위시리스트 & 장바구니
 ### 위시리스트 & 장바구니 에 추가한 목록 가져오기 
 ```tsx
-ax.getWishlists(accessToken): Promise<IWishlistsData>
-ax.getBaskets(accessToken): Promise<IBasketsData>
-
+ax.getWishlists : (accessToken) => Promise<IWishlistsData>
+ax.getBaskets : (accessToken) => Promise<IBasketsData>
+```
+```tsx
 type IWishlistsData = {
   wishlistId: number;
   productId: number;
@@ -431,23 +440,14 @@ type IBasketsData = {
 
 ### 위시리스트 & 장바구니에 상품 추가
 ```tsx
-ax.postWishlists(
-    accessToken: string,
-    productId: number | string
-  ): Promise<void>
+ax.postWishlists : (accessToken: string, productId: number | string ) => Promise<void>
 
-ax.postBaskets(
-    accessToken: string,
-    productId: number | string
-  ): Promise<void>
+ax.postBaskets: (accessToken: string, basketId: number | string ) => Promise<void>
 ```
 
 ### 위시리스트 & 장바구니 상품 삭제
 ```tsx
-ax.deleteWishlists(
-    accessToken: string,
-    wishlistId: number | string
-  ): Promise<void>
+ax.deleteWishlists : ( accessToken: string, wishlistId: number | string ) => Promise<void>
 
 ax.deleteBaskets(
     accessToken: string,
