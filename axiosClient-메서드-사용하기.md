@@ -18,7 +18,7 @@ const handleTest = async () => {
 
 ## 회원정보 메서드
 
-### 로그인 요청
+### 로그인 요청 postLogin
 ```tsx
 ax.postLogin : ({ email, password }: ILoginInput) => Promise<IToken>
 ```
@@ -34,7 +34,7 @@ interface IToken {
 }
 ```
 
-### 유저 정보수정
+### 유저 정보수정 patchUserEdit
 ```tsx
 ax.patchUserEdit : (
     accessToken: string,
@@ -58,7 +58,7 @@ interface IPatchUserEditReturn {
 }
 ```
 
-### 유저 정보 가져오기
+### 유저 정보 가져오기 getUser
 ```tsx
 ax.getUser : (accessToken: string) => Promise<IGetUserReturn>
 ```
@@ -75,7 +75,7 @@ interface IGetUserReturn {
 }
 ```
 
-### 리프레시토큰 사용
+### 리프레시토큰 사용 postRefresh
 ```tsx
 ax.postRefresh : (refreshToken: string) => Promise<IPostRefreshReturn>
 ```
@@ -86,7 +86,7 @@ interface IPostRefreshReturn {
 }
 ```
 
-### 로그아웃
+### 로그아웃 postLogout
 
 ```tsx
 
@@ -101,7 +101,7 @@ ax.postLogout : (accessToken) => Promise<void>
 }
 ```
 
-### 회원가입하기
+### 회원가입하기 postRegister
 
 ```tsx
 ax.postRegister : (payload: IRegisterInput) => Promise<IPostRegisterReturn>
@@ -133,7 +133,7 @@ interface IPostRegisterReturn {
 ```
 
 
-### 회원탈퇴하기
+### 회원탈퇴하기 deleteUser
 
 ```tsx
 ax.deleteUser : (accessToken, { email, password }) => Promise<IDeleteUserReturn>
@@ -188,7 +188,7 @@ interface IDeleteUserReturn {
 
 ## 상품 관련
 
-### 전체상품 가져오기
+### 전체상품 가져오기 getProducts
 ```tsx
 ax.getProducts : (accessToken, page) => Promise<IGetProductsReturn>
 ```
@@ -239,7 +239,7 @@ interface IGetProductsReturn {
 }
 ```
 
-### 추천상품 전체 가져오기
+### 추천상품 전체 가져오기 getRecommendsProducts
 ```tsx
 ax.getRecommendsProducts : (accessToken, page) => Promise<IGetProductsReturn>
 ```
@@ -262,7 +262,7 @@ interface IGetProductsReturn {
 ```
 리턴값 예시는 전체상품 가져오기와 동일
 
-### 상품 상세정보 가져오기
+### 상품 상세정보 가져오기 getProductsDetails
 ```tsx
 ax.getProductsDetails : (products_id) => Promise<IProduct>
 ```
@@ -278,7 +278,7 @@ interface IProduct {
 }
 ```
 
-### 상품 구매하기
+### 상품 구매하기 postOrders
 리턴값은 없습니다.(void)
 ```tsx
 ax.postOrders(
@@ -288,7 +288,7 @@ ax.postOrders(
 
 ```
 
-### 구매목록 조회
+### 구매목록 조회 getOrders
 ```tsx
 ax.getOrders : (accessToken) => Promise<IGetOrders>
 
@@ -378,12 +378,12 @@ type IGetOrders = {
 ]
 ```
 
-### 구매 취소
+### 구매 취소 deleteOrders
 ```tsx
 ax.deleteOrders : (accessToken: string, orderId: number | string ) => Promise<void>
 ```
 
-### 상품 검색하기
+### 상품 검색하기 getSearch
 ```tsx
 getSearch(
     accessToken,
@@ -409,7 +409,7 @@ interface ISearchedData {
 ```
 
 ## 위시리스트 & 장바구니
-### 위시리스트 & 장바구니 에 추가한 목록 가져오기 
+### 위시리스트 & 장바구니 에 추가한 목록 가져오기 getWishlists & getBaskets
 ```tsx
 ax.getWishlists : (accessToken) => Promise<IWishlistsData>
 ax.getBaskets : (accessToken) => Promise<IBasketsData>
@@ -438,14 +438,14 @@ type IBasketsData = {
 }[];
 ```
 
-### 위시리스트 & 장바구니에 상품 추가
+### 위시리스트 & 장바구니에 상품 추가 postWishlists & postBaskets
 ```tsx
 ax.postWishlists : (accessToken: string, productId: number | string ) => Promise<void>
 
 ax.postBaskets: (accessToken: string, basketId: number | string ) => Promise<void>
 ```
 
-### 위시리스트 & 장바구니 상품 삭제
+### 위시리스트 & 장바구니 상품 삭제 deleteWishlists & deleteBaskets
 ```tsx
 ax.deleteWishlists : ( accessToken: string, wishlistId: number | string ) => Promise<void>
 
